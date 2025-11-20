@@ -12,149 +12,105 @@
     <div id="left-sidebar" class="w-full md:w-80 lg:w-96 bg-zinc-800 border-r border-zinc-700 flex flex-col">
         <!-- Header -->
         <div style="height: 90px" class="p-4 sm:p-5 border-b border-zinc-700 flex items-center justify-between">
-            <h1 id="section-title" class="text-xl sm:text-2xl font-bold text-white">
-                   Chat Bot✨
+            <h1 id="section-title" class="text-2xl sm:text-2xl font-bold text-white  ">
+                {{ $viewMode == 'chats' ? 'Conversations 💌 ' : "User Chat " }}
             </h1>
-            <button id="toggleViewBtn"
+            <button id="toggleViewBtn" wire:click="toggleViewMode"
                 class="p-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 transition-all duration-300 glow-hover group">
                 <!-- Users Icon -->
-                <svg id="usersIcon" class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 icon-rotate" fill="none"
-                    stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                    </path>
-                </svg>
-                <!-- Chat Icon -->
-                <!-- <svg id="chatIcon" class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 icon-rotate" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
-                            </path>
-                        </svg> -->
+                @if ($viewMode == 'chats')
+                    <svg id="usersIcon" class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 icon-rotate" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                @else
+                    <!-- Chat Icon -->
+                    <svg id="chatIcon" class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 icon-rotate" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+                        </path>
+                    </svg>
+                @endif
+
             </button>
         </div>
 
         <!-- Contacts List -->
         <div id="contacts-list" class="flex-1 overflow-y-auto custom-scrollbar">
 
-            <!-- Contact 1 - Active -->
-            <div
-                class="p-3 sm:p-4 hover:bg-zinc-700 cursor-pointer transition-all duration-300 border-l-4 border-cyan-400 bg-zinc-750 animate-slide-in message-hover">
-                <div class="flex items-start space-x-2 sm:space-x-3">
-                    <div
-                        class="user-image w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-cyan-400 flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
-                        H
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline">
-                            <h3 class="text-white font-semibold truncate text-sm sm:text-base">
-                                Harun Sibt
-                            </h3>
-                            <span class="time-box text-xs text-cyan-400 ml-2 flex-shrink-0">2:30 PM</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-zinc-400 truncate">
-                            You said that stuff or yo...
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contact 2 -->
-            <div class="p-3 sm:p-4 hover:bg-zinc-700 cursor-pointer transition-all duration-300 border-l-4 border-transparent hover:border-cyan-400 animate-slide-in message-hover"
-                style="animation-delay: 0.1s">
-                <div class="flex items-start space-x-2 sm:space-x-3">
-                    <div
-                        class="user-image w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
-                        L
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline">
-                            <h3 class="text-white font-semibold truncate text-sm sm:text-base">
-                                Luqman Litt
-                            </h3>
-                            <span class="time-box text-xs text-zinc-500 ml-2 flex-shrink-0">1:15 PM</span>
-                        </div>
-                        <div class="flex justify-between items-baseline">
-                            <p class="text-xs sm:text-sm text-zinc-400 truncate">
-                                Yes but get IT up, Mike
-                            </p>
-                            <div
-                                class="bg-cyan-400 text-zinc-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center flex-shrink-0">
-                                2
+            @if ($viewMode == 'chats')
+                @if($conversation && $conversation->count() > 0)
+                    @foreach ($conversation as $conv)
+                        <div class="p-3 sm:p-4 hover:bg-zinc-700 cursor-pointer transition-all duration-300 border-l-4 border-transparent hover:border-cyan-400 animate-slide-in message-hover"
+                            style="animation-delay: 0.1s">
+                            <div class="flex items-start space-x-2 sm:space-x-3">
+                                <div
+                                    class="user-image w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
+                                    {{ $conv->userOne->initials() }}
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between items-baseline">
+                                        <h3 class="text-white font-semibold truncate text-sm sm:text-base">
+                                            {{ $conv->userOne->name }}
+                                        </h3>
+                                        <span class="time-box text-xs text-zinc-500 ml-2 flex-shrink-0">1:15 PM</span>
+                                    </div>
+                                    <div class="flex justify-between items-baseline">
+                                        <p class="text-xs sm:text-sm text-zinc-400 truncate">
+                                            {{ $conv->messages->last()->message }}
+                                        </p>
+                                        <div
+                                            class="bg-cyan-400 text-zinc-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center flex-shrink-0">
+                                            {{ $conv->messages->count() }}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    @endforeach
+                @else
+                    <div class="p-4 text-center text-zinc-400">
+                        No conversations yet. Start a new chat!
                     </div>
-                </div>
-            </div>
-
-            <!-- Contact 3 -->
-            <div class="p-3 sm:p-4 hover:bg-zinc-700 cursor-pointer transition-all duration-300 border-l-4 border-transparent hover:border-cyan-400 animate-slide-in message-hover"
-                style="animation-delay: 0.2s">
-                <div class="flex items-start space-x-2 sm:space-x-3">
-                    <div
-                        class="user-image w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
-                        R
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline">
-                            <h3 class="text-white font-semibold truncate text-sm sm:text-base">
-                                Rana Zain
-                            </h3>
-                            <span class="time-box text-xs text-zinc-500 ml-2 flex-shrink-0">12:45 PM</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-zinc-400 truncate">
-                            I was thinking that we could ha...
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contact 4 -->
-            <div class="p-3 sm:p-4 hover:bg-zinc-700 cursor-pointer transition-all duration-300 border-l-4 border-transparent hover:border-cyan-400 animate-slide-in message-hover"
-                style="animation-delay: 0.3s">
-                <div class="flex items-start space-x-2 sm:space-x-3">
-                    <div
-                        class="user-image w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
-                        D
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline">
-                            <h3 class="text-white font-semibold truncate text-sm sm:text-base">
-                                Dania Paulsen
-                            </h3>
-                            <span class="time-box text-xs text-zinc-500 ml-2 flex-shrink-0">11:20 AM</span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-gray-400 truncate">
-                            Mike, I know everything I'm Don...
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- <div class="p-4 text-center text-zinc-400">
+                @endif
+            @else
+                @if(!count($users))
+                    <div class="p-4 text-center text-zinc-400">
                         No conversations found.
-                    </div> -->
+                    </div>
+                @endif
+            @endif
 
             <!-- Usre Box -->
-            <!-- <div 
+            @if($viewMode != 'chats')
+                @foreach ($users as $user)
+                    <div
                         class="p-3 sm:p-4 hover:bg-zinc-700 cursor-pointer transition-all duration-300 border-l-4 border-transparent hover:border-cyan-400 animate-slide-in message-hover">
                         <div class="flex items-start space-x-2 sm:space-x-3">
                             <div
-                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-cyan-400 flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
-                                H
+                                class="user-image w-10 h-10 sm:w-12 sm:h-12 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-lg sm:text-xl font-semibold text-white">
+                                {{ $user->initials() }}
                             </div>
                             <div class="flex-1 min-w-0">
                                 <div class="flex justify-between items-baseline">
-                                    <h3 class="text-white font-semibold truncate text-sm sm:text-base">Hassan Amir</h3>
+                                    <h3 class="text-white font-semibold truncate text-sm sm:text-base">{{ $user->name }}</h3>
                                     <span class="text-xs text-cyan-400 ml-2 flex-shrink-0">Online</span>
+                                    <!-- <span class="time-box text-xs text-zinc-500 ml-2 flex-shrink-0">11:20 AM</span> -->
                                 </div>
-                                <p class="text-xs sm:text-sm text-zinc-400 truncate">hassan@gmail.com</p>
+                                <p class="text-xs sm:text-sm text-zinc-400 truncate">{{ $user->email }}</p>
                             </div>
                         </div>
-                    </div> -->
-            <!-- <div class="p-4 text-center text-zinc-400">
+                    </div>
+                @endforeach
+                @if(!count($users))
+                    <div class="p-4 text-center text-zinc-400">
                         No users found.
-                    </div> -->
+                    </div>
+                @endif
+            @endif
         </div>
     </div>
 
