@@ -15,7 +15,14 @@
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
                 </flux:navlist.group>
+               <br>
+                <flux:navlist.group  class="grid">
+                    <flux:navlist.item icon="chat-bubble-left" :href="route('chat')" :current="request()->routeIs('chat')" wire:navigate>
+                        {{ __('Chat') }}</flux:navlist.item>
+                </flux:navlist.group>
+
             </flux:navlist>
+     
 
             <flux:spacer />
  
