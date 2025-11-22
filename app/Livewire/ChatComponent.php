@@ -12,7 +12,7 @@ class ChatComponent extends Component
 {
 
   public $viewMode = "chats";
-  public $users, $conversation, $selectedChat = null , $newMessage = '';
+  public $users, $conversation, $selectedChat = null, $newMessage = '';
 
   public function toggleViewMode()
   {
@@ -31,7 +31,7 @@ class ChatComponent extends Component
   {
     $this->conversation = Auth::user()->chats()
       ->with(['userOne', 'userTwo', 'messages'])->orderBy('last_message_at', 'desc')
-    ->get();
+      ->get();
   }
 
   public function selectUser($userId)
@@ -56,6 +56,11 @@ class ChatComponent extends Component
       return;
     }
 
+    Massages::where('chat_id', $chatId)
+      ->where('sender_id', '!=', auth()->id())
+      ->where('is_read', false)
+      ->update(['is_read' => true]);
+
     $this->loadConversations();
 
     $this->viewMode = 'chats';
@@ -63,7 +68,7 @@ class ChatComponent extends Component
     $this->dispatch('chatSelected', chatId: $chat->id);
   }
 
- 
+
   public function sendMessage($chatId)
   {
     $chat = Chat::findOrFail($chatId);

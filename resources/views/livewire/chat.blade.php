@@ -122,10 +122,19 @@
                                             {{ optional($conv->messages()->latest()->first())->message ?? 'No messages' }}
                                         </p>
 
-                                        <div
-                                            class="bg-cyan-400 text-zinc-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center flex-shrink-0">
-                                            {{ $conv->messages()->count() ?? 0}}
-                                        </div>
+                                        @php
+                                            $unreadCount = $conv->messages()
+                                                ->where('sender_id', '!=', auth()->id())
+                                                ->where('is_read', false)
+                                                ->count();
+                                        @endphp
+
+                                        @if($unreadCount > 0)
+                                            <div
+                                                class="bg-cyan-400 text-zinc-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center flex-shrink-0">
+                                                {{ $unreadCount }}
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -216,48 +225,70 @@
                 </div>
 
                 <div wire:poll.3s>
-                @foreach ($selectedChat->messages as $message)
-                    @php
-                        $isOwn = $message->sender_id === auth()->id();
-                    @endphp
-                    @if ($isOwn)
-                        <!-- Sent Message -->
-                        <div class="flex items-end justify-end space-x-2 animate-slide-in">
-                            <div class="flex flex-col items-end max-w-[75%] sm:max-w-md">
+                    @foreach ($selectedChat->messages as $message)
+                        @php
+                            $isOwn = $message->sender_id === auth()->id();
+                        @endphp
+
+                        @if ($isOwn)
+                            <!-- Sent Message -->
+                            <div class="flex items-end justify-end space-x-2 animate-slide-in">
+                                <div class="flex flex-col items-end max-w-[75%] sm:max-w-md">
+                                    <div
+                                        class="bg-cyan-500 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-2xl rounded-br-none message-bubble glow-effect">
+                                        <p class="text-sm sm:text-base">
+                                            {{ $message->message }}
+                                        </p>
+                                    </div>
+                                    <div class="flex flex-col items-end mt-1 mr-2 space-y-1">
+                                        <div class="flex items-center space-x-1">
+                                            <span
+                                                class="text-xs text-zinc-500">{{ $message->created_at?->timezone('Africa/Cairo')->format('g:i A') }}
+                                            </span>
+
+                                            @if($message->is_read)
+                                                <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M5 13l4 4L19 7" />
+                                                </svg>
+                                            @endif
+                                        </div>
+                                        <span class="text-[11px] text-zinc-500">{{ $message->sender->name }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @else
+                            <!-- Received Message -->
+                            <div class="flex items-end space-x-2 animate-slide-in">
                                 <div
-                                    class="bg-cyan-500 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-2xl rounded-br-none message-bubble glow-effect">
-                                    <p class="text-sm sm:text-base">
-                                        {{ $message->message }}
-                                    </p>
+                                    class="w-6 h-6 sm:w-8 sm:h-8 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-sm sm:text-base font-semibold text-white">
+                                    {{ $selectedChat->getOtherUser()->initials() }}
                                 </div>
-                                <div class="flex items-center mt-1 mr-2">
-                                    <span
-                                        class="text-xs text-zinc-500">{{ $message->created_at?->timezone('Africa/Cairo')->format('g:i A') }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    @else
-                        <!-- Received Message -->
-                        <div class="flex items-end space-x-2 animate-slide-in">
-                            <div
-                                class="w-6 h-6 sm:w-8 sm:h-8 rounded-full flex-shrink-0 bg-zinc-700 flex items-center justify-center text-sm sm:text-base font-semibold text-white">
-                                {{ $selectedChat->getOtherUser()->initials() }}
-                            </div>
-                            <div class="flex flex-col max-w-[75%] sm:max-w-md">
-                                <div
-                                    class="bg-zinc-700 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-2xl rounded-bl-none message-bubble">
-                                    <p class="text-sm sm:text-base">
-                                        {{ $message->message }}
-                                    </p>
-                                </div>
-                                <div class="flex items-center space-x-2 mt-1 ml-2">
-                                    <span class="text-xs text-zinc-500">{{ $message->created_at?->format('g:i A') }}</span>
+                                <div class="flex flex-col max-w-[75%] sm:max-w-md">
+                                    <div
+                                        class="bg-zinc-700 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-2xl rounded-bl-none message-bubble">
+                                        <p class="text-sm sm:text-base">
+                                            {{ $message->message }}
+                                        </p>
+                                    </div>
+                                    <div class="flex flex-col mt-1 ml-2 space-y-1">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-xs text-zinc-500">{{ $message->created_at?->format('g:i A') }}</span>
+                                            @if($message->is_read)
+                                                <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M5 13l4 4L19 7" />
+                                                </svg>
+                                            @endif
+                                        </div>
+                                        <span class="text-[11px] text-zinc-500">{{ $message->sender->name }}</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    @endif
-                @endforeach
+                        @endif
+                    @endforeach
                 </div>
 
                 <!-- Message Input -->
