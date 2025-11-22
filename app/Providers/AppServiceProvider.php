@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Carbon\Carbon;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,8 +18,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
+ 
     public function boot(): void
     {
-        //
+        config(['app.timezone' => 'Africa/Cairo']);
+        date_default_timezone_set('Africa/Cairo');
     }
+
 }

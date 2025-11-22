@@ -11,6 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if(!Schema::hasTable('massages')) {
+            
         Schema::create('massages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('chat_id')->constrained('chats')->cascadeOnDelete();
@@ -19,6 +21,7 @@ return new class extends Migration
             $table->boolean('is_read')->default(false);
             $table->timestamps();
         });
+        }
     }
 
     /**
